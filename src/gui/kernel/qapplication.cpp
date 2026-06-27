@@ -834,12 +834,14 @@ void QApplicationPrivate::construct(
     }
 #endif
 
-    // Must be called before initialize()
-    qt_init(this, qt_appType
+    // Must be called before initialize(). wkhtmltopdf uses QApplication with
+    // GUIenabled=false for offscreen rendering; honor that on modern macOS too.
+    if (qt_is_gui_used)
+        qt_init(this, qt_appType
 #ifdef Q_WS_X11
-            , dpy, visual, cmap
+                , dpy, visual, cmap
 #endif
-            );
+                );
     initialize();
     eventDispatcher->startingUp();
 
@@ -1519,6 +1521,15 @@ void QApplication::setStyle(QStyle *style)
 {
     if (!style || style == QApplicationPrivate::app_style)
         return;
+
+    if (!qt_is_gui_used) {
+        QStyle *old = QApplicationPrivate::app_style;
+        QApplicationPrivate::app_style = style;
+        QApplicationPrivate::app_style->setParent(qApp);
+        if (old && old->parent() == qApp)
+            delete old;
+        return;
+    }
 
     QWidgetList all = allWidgets();
 

@@ -273,7 +273,7 @@ PassRefPtr<StringImpl> AtomicString::add(const UChar* s, unsigned length)
     if (!length)
         return StringImpl::empty();
     
-    UCharBuffer buffer = { s, length };
+    UCharBuffer buffer = { s, static_cast<unsigned>(length) };
     return addToStringTable<UCharBuffer, UCharBufferTranslator>(buffer);
 }
 
@@ -301,7 +301,7 @@ PassRefPtr<StringImpl> AtomicString::add(const UChar* s)
     if (!length)
         return StringImpl::empty();
 
-    UCharBuffer buffer = { s, length };
+    UCharBuffer buffer = { s, static_cast<unsigned>(length) };
     return addToStringTable<UCharBuffer, UCharBufferTranslator>(buffer);
 }
 

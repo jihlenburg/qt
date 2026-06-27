@@ -1188,7 +1188,9 @@ void qt_init(QApplicationPrivate *priv, int)
 
 
             if (forceTransform) {
-                TransformProcessType(&psn, kProcessTransformToForegroundApplication);
+                // Modern macOS rejects this deprecated Carbon foreground transform
+                // for a CLI process. wkhtmltopdf renders offscreen, so leave the
+                // process type unchanged while keeping normal Qt application setup.
             }
         }
     }

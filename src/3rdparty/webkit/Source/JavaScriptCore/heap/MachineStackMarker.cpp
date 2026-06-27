@@ -327,6 +327,8 @@ typedef x86_thread_state64_t PlatformThreadRegisters;
 typedef ppc_thread_state_t PlatformThreadRegisters;
 #elif CPU(PPC64)
 typedef ppc_thread_state64_t PlatformThreadRegisters;
+#elif CPU(AARCH64)
+typedef arm_thread_state64_t PlatformThreadRegisters;
 #elif CPU(ARM)
 typedef arm_thread_state_t PlatformThreadRegisters;
 #else
@@ -357,6 +359,9 @@ static size_t getPlatformThreadRegisters(const PlatformThread& platformThread, P
 #elif CPU(PPC64)
     unsigned user_count = PPC_THREAD_STATE64_COUNT;
     thread_state_flavor_t flavor = PPC_THREAD_STATE64;
+#elif CPU(AARCH64)
+    unsigned user_count = ARM_THREAD_STATE64_COUNT;
+    thread_state_flavor_t flavor = ARM_THREAD_STATE64;
 #elif CPU(ARM)
     unsigned user_count = ARM_THREAD_STATE_COUNT;
     thread_state_flavor_t flavor = ARM_THREAD_STATE;
@@ -404,6 +409,8 @@ static inline void* otherThreadStackPointer(const PlatformThreadRegisters& regs)
     return reinterpret_cast<void*>(regs.__rsp);
 #elif CPU(PPC) || CPU(PPC64)
     return reinterpret_cast<void*>(regs.__r1);
+#elif CPU(AARCH64)
+    return reinterpret_cast<void*>(arm_thread_state64_get_sp(regs));
 #elif CPU(ARM)
     return reinterpret_cast<void*>(regs.__sp);
 #else
@@ -418,6 +425,8 @@ static inline void* otherThreadStackPointer(const PlatformThreadRegisters& regs)
     return reinterpret_cast<void*>(regs.rsp);
 #elif CPU(PPC) || CPU(PPC64)
     return reinterpret_cast<void*>(regs.r1);
+#elif CPU(AARCH64)
+    return reinterpret_cast<void*>(arm_thread_state64_get_sp(regs));
 #else
 #error Unknown Architecture
 #endif

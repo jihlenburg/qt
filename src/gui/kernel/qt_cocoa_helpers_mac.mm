@@ -448,16 +448,16 @@ void qt_dispatchTabletProximityEvent(void * /*NSEvent * */ tabletEvent)
 {
     NSEvent *proximityEvent = static_cast<NSEvent *>(tabletEvent);
     // simply construct a Carbon proximity record and handle it all in one spot.
-    TabletProximityRec carbonProximityRec = { [proximityEvent vendorID],
-                                              [proximityEvent tabletID],
-                                              [proximityEvent pointingDeviceID],
-                                              [proximityEvent deviceID],
-                                              [proximityEvent systemTabletID],
-                                              [proximityEvent vendorPointingDeviceType],
-                                              [proximityEvent pointingDeviceSerialNumber],
+    TabletProximityRec carbonProximityRec = { static_cast<UInt16>([proximityEvent vendorID]),
+                                              static_cast<UInt16>([proximityEvent tabletID]),
+                                              static_cast<UInt16>([proximityEvent pointingDeviceID]),
+                                              static_cast<UInt16>([proximityEvent deviceID]),
+                                              static_cast<UInt16>([proximityEvent systemTabletID]),
+                                              static_cast<UInt16>([proximityEvent vendorPointingDeviceType]),
+                                              static_cast<UInt32>([proximityEvent pointingDeviceSerialNumber]),
                                               [proximityEvent uniqueID],
-                                              [proximityEvent capabilityMask],
-                                              [proximityEvent pointingDeviceType],
+                                              static_cast<UInt32>([proximityEvent capabilityMask]),
+                                              static_cast<UInt8>([proximityEvent pointingDeviceType]),
                                               [proximityEvent isEnteringProximity] };
     qt_dispatchTabletProximityEvent(carbonProximityRec);
 }

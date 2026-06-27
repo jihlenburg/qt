@@ -59,7 +59,7 @@ void DocumentMarkerController::addMarker(Range* range, DocumentMarker::MarkerTyp
     for (TextIterator markedText(range); !markedText.atEnd(); markedText.advance()) {
         RefPtr<Range> textPiece = markedText.range();
         int exception = 0;
-        DocumentMarker marker = {type, textPiece->startOffset(exception), textPiece->endOffset(exception), description, false};
+        DocumentMarker marker = {type, static_cast<unsigned>(textPiece->startOffset(exception)), static_cast<unsigned>(textPiece->endOffset(exception)), description, false};
         addMarker(textPiece->startContainer(exception), marker);
     }
 }

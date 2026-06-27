@@ -193,8 +193,12 @@ template <typename T>
 Q_INLINE_TEMPLATE bool QBasicAtomicPointer<T>::testAndSetOrdered(T *expectedValue, T *newValue)
 {
     union { T * volatile * typed; void * volatile * voidp; } pointer;
+    union { T *typed; void *voidp; } expected;
+    union { T *typed; void *voidp; } desired;
     pointer.typed = &_q_value;
-    return QBasicAtomicPointer_testAndSetOrdered(pointer.voidp, expectedValue, newValue);
+    expected.typed = expectedValue;
+    desired.typed = newValue;
+    return QBasicAtomicPointer_testAndSetOrdered(pointer.voidp, expected.voidp, desired.voidp);
 }
 
 template <typename T>
@@ -221,9 +225,11 @@ template <typename T>
 Q_INLINE_TEMPLATE T *QBasicAtomicPointer<T>::fetchAndStoreOrdered(T *newValue)
 {
     union { T * volatile * typed; void * volatile * voidp; } pointer;
+    union { T *typed; void *voidp; } desired;
     union { T *typed; void *voidp; } returnValue;
     pointer.typed = &_q_value;
-    returnValue.voidp = QBasicAtomicPointer_fetchAndStoreOrdered(pointer.voidp, newValue);
+    desired.typed = newValue;
+    returnValue.voidp = QBasicAtomicPointer_fetchAndStoreOrdered(pointer.voidp, desired.voidp);
     return returnValue.typed;
 }
 

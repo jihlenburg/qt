@@ -6,6 +6,8 @@ win32-g++*:HEADERS += arch/qatomic_i386.h \
 
 mac:HEADERS += arch/qatomic_macosx.h \
                arch/qatomic_generic.h
+mac:contains(QT_ARCH, arm64):SOURCES += arch/generic/qatomic_generic_unix.cpp
+mac:contains(QT_ARCH, aarch64):SOURCES += arch/generic/qatomic_generic_unix.cpp
 
 symbian:HEADERS +=  arch/qatomic_symbian.h \
                     arch/qatomic_generic.h

@@ -48,6 +48,8 @@ QT_BEGIN_HEADER
 #  include <QtCore/qatomic_x86_64.h>
 #elif defined(__i386__)
 #  include <QtCore/qatomic_i386.h>
+#elif defined(__arm64__) || defined(__aarch64__)
+#  include <QtCore/qatomic_generic.h>
 #else // !__x86_64 && !__i386__
 #  include <QtCore/qatomic_powerpc.h>
 #endif // !__x86_64__ && !__i386__
